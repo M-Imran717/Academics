@@ -1,0 +1,8 @@
+Polymorphism Task 1
+Task:
+
+Create two classes Circle and Rectangle. Both have a method calculate_area() but with different formulas.
+
+Then create a function print_area(shape) that takes any shape object and calls calculate_area(). This function should work for both Circle and Rectangle without checking their class. This is Duck Typing.
+
+Also, create a class Money with **add** method so that you can add two Money objects with + operator. This is Operator Overloading.
