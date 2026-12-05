@@ -2,6 +2,7 @@
 
 import { cookies } from "next/headers";
 import clientPromise from "../lib/db";
+import { ComplaintType } from "../DataTypes/complainttype";
 async function GetMyId() {
     const cookieStore = await cookies();
     const session: string | undefined = cookieStore.get("session")?.value;
@@ -29,7 +30,7 @@ async function GetMyId() {
 export async function GetAllComplains(){
     const client = await clientPromise;
     const database = client.db("CampusComplaintManagementSystem");
-    const complain = database.collection("Complaints");
+    const complain = database.collection<ComplaintType>("Complaints");
     const myId = await GetMyId()
     const allcomplaints = await complain.find({complainerId:myId}).toArray();
     return allcomplaints 

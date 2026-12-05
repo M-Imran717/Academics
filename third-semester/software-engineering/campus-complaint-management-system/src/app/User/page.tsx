@@ -1,13 +1,28 @@
-'use client'
-
+'use client';
 import UserNavbar from "@/app/Components/User/navbar";
 import { TotalComplaints, Pending, Solved, UserName, GetAllComplains } from "./user";
-export default async  function UserHome() {
-    const name = await UserName(); 
-    const total = await TotalComplaints(); 
-    const pending = await Pending(); 
-    const solved = await Solved(); 
-    const all = await GetAllComplains();
+import ShowRecentComplains from "../Components/User/showRecentComplains";
+import { useEffect, useState } from "react";
+import { ComplaintType } from "../DataTypes/complainttype";
+export default function UserHome() {
+    const [name,setname] = useState('');
+    const [total,settotal] = useState(0);
+    const [pending,setpending] = useState(0);
+    const [solved,setsolved] = useState(0);
+    const [all,setall] = useState<ComplaintType[]>([]);
+    const [recent,setrecent] = useState<ComplaintType[]>([]);
+    useEffect(()=>{
+      const load = async()=>{
+        setname(await UserName() || "");
+        settotal(await TotalComplaints());
+        setpending(await Pending());
+        setsolved(await Solved());
+        const fetched = await GetAllComplains();
+        setall(fetched);
+        setrecent(fetched.slice(0,3));
+      }
+      load();
+    },[]) 
     return (
         <div className="min-h-screen bg-gray-100">
             <UserNavbar />
@@ -41,7 +56,7 @@ export default async  function UserHome() {
                 {/* Recent Complaints */}
                 <div className="bg-white p-6 rounded-lg shadow mt-6">
                     <h2 className="text-xl font-bold">Recent Complaints</h2>
-                    <p className="text-gray-400 mt-2">Abhi koi Complaint nahi hai!</p>
+                    <ShowRecentComplains recentComplains={recent} />
                 </div>
             </div>
         </div>
