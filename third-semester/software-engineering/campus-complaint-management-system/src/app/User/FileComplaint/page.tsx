@@ -18,6 +18,7 @@ export default function FileComplaint() {
                     <form action={fileCompaint} className="flex flex-col gap-4 mt-6">
 
                         <input
+                            required
                             type="text"
                             name="title"
                             placeholder="Enter Title"
@@ -25,6 +26,7 @@ export default function FileComplaint() {
                         />
 
                         <select
+                           required
                             name="category"
                             className="border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-blue-600 transition bg-white"
                         >
@@ -40,6 +42,8 @@ export default function FileComplaint() {
                             type="text"
                             name="location"
                             placeholder="Enter Location"
+                            required
+
                             className="border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-blue-600 transition"
                         />
 
@@ -47,10 +51,12 @@ export default function FileComplaint() {
                             type="text"
                             name="complainerId"
                             placeholder="Enter Your Id"
+                            required
                             className="border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-blue-600 transition"
                         />
 
                         <select
+                        required
                             name="complainerType"
                             className="border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-blue-600 transition bg-white"
                         >
@@ -63,6 +69,7 @@ export default function FileComplaint() {
                             <input
                                 type="date"
                                 name="submissiondate"
+                                required
                                 className="w-full border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-blue-600 transition"
                             />
                         </div>
@@ -70,6 +77,7 @@ export default function FileComplaint() {
                         <textarea
                             name="description"
                             placeholder="Enter Short Discription"
+                            required
                             rows={4}
                             className="border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-blue-600 transition"
                         />

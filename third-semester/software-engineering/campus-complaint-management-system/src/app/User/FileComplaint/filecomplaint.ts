@@ -1,7 +1,4 @@
-
-
 'use server'
-
 import clientPromise from "@/app/lib/db";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
@@ -29,7 +26,7 @@ const comp_Id = "CMP-" + Math.floor(1000 + Math.random() * 9000);
 
     const client = await clientPromise;
     const db = client.db("CampusComplaintManagementSystem");
-    await db.collection("Complaints").insertOne(newcomplaint);
+    await db.collection("Complaint").insertOne(newcomplaint);
     revalidatePath("/User/MyComplaints");
     redirect("/User/MyComplaints");
 
