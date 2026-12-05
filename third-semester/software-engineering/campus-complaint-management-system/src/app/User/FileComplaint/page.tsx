@@ -1,6 +1,7 @@
 'use client'
 
 import UserNavbar from "@/app/Components/User/navbar"
+import { fileCompaint } from "./filecomplaint"
 
 export default function FileComplaint() {
 
@@ -14,7 +15,7 @@ export default function FileComplaint() {
                     <h1 className="text-2xl font-bold text-center text-blue-900">File New Complaint</h1>
                     <p className="text-center text-gray-500 mt-1">Enter Your Complaint Detials</p>
 
-                    <form action="" className="flex flex-col gap-4 mt-6">
+                    <form action={fileCompaint} className="flex flex-col gap-4 mt-6">
 
                         <input
                             type="text"
