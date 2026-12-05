@@ -16,8 +16,8 @@ export default function Footer() {
                     <p className="font-bold text-lg">Quick Links</p>
                     <a href="/Home">Home</a>
                     <a href="/About">About</a>
-                    <a href="/Account/Login">Login</a>
-                    <a href="/Account/SignUp">Sign Up</a>
+                    <a href="/Account/login">Login</a>
+                    <a href="/Account/signup">Sign Up</a>
                 </div>
 
               

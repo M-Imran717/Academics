@@ -31,8 +31,8 @@ export default function Navbar() {
 
                 {open && (
                     <div className="absolute right-0 mt-2 bg-white shadow-lg rounded w-32 border">
-                        <a href="/Account/SignUp" className="block px-4 py-2 hover:bg-gray-100">Sign Up</a>
-                        <a href="/Account/Login" className="block px-4 py-2 hover:bg-gray-100">Login</a>
+                        <a href="/Account/signup" className="block px-4 py-2 hover:bg-gray-100">Sign Up</a>
+                        <a href="/Account/login" className="block px-4 py-2 hover:bg-gray-100">Login</a>
                     </div>
                 )}
             </div>

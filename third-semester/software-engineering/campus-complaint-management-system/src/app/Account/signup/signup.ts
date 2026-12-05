@@ -1,10 +1,11 @@
-'server action'
+'use server'
 
 import clientPromise from "@/app/lib/db";
 import { StudentType } from "@/app/DataTypes/studenttype";
 import { EmployeeType } from "@/app/DataTypes/employeetype";
-import { Redirect } from "next";
-export default async function SignUp(formdata:FormData){
+import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
+export async function SignUp(formdata:FormData){
 
     const role = formdata.get('role') as string;
     const Id = formdata.get('Id') as string;
@@ -13,6 +14,7 @@ export default async function SignUp(formdata:FormData){
     const address = formdata.get('address') as string;
     const email = formdata.get('email') as string;
     const dept = formdata.get('dept') as string;
+    const password = formdata.get('password') as string;
     const client = await clientPromise;
     const database =  client.db("CampusComplaintManagementSystem");
 
@@ -51,6 +53,16 @@ export default async function SignUp(formdata:FormData){
         }
 
         await employee.insertOne(newEmployee)
+
+        const Account = database.collection("Account");
+        const newAccount = {
+            email:email,
+            password:password,
+            role:role
+        }
+
+        await Account.insertOne(newAccount);
     }
-    Redirect('/Home')
+    revalidatePath('/Account/login')
+    redirect('/Account/login')
 }

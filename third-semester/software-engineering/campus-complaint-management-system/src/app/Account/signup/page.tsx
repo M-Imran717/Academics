@@ -1,5 +1,6 @@
 'use client'
 import { useState } from "react"
+import {SignUp} from "./signup"
 
 export default function PageName() {
     const [role, setRole] = useState<string>('')
@@ -29,7 +30,7 @@ export default function PageName() {
 
                 {role === "Student" && (
                     // grid: 2 columns on big screen, 1 column on mobile
-                    <form action="" className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6">
+                    <form action={SignUp} className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6">
                         <input className="border p-2 rounded-lg" type="text" name={'Id'} placeholder="Enter Your RegId" />
                         <input className="border p-2 rounded-lg" type="text" name={'name'} placeholder="Enter Your Name" />
                         <input className="border p-2 rounded-lg" type="text" name={'dept'} placeholder="Enter Your Department" />
@@ -38,15 +39,16 @@ export default function PageName() {
                         <input className="border p-2 rounded-lg" type="text" name={'cgpa'} placeholder="Enter Your CGPA" />
                         <input className="border p-2 rounded-lg" type="text" name={'contact'} placeholder="Enter Your Contact No" />
                         <input className="border p-2 rounded-lg" type="text" name={'email'} placeholder="Enter Your Email" />
+                        <input className="border p-2 rounded-lg" type="text" name={'password'} placeholder="Enter Your Password" />
                         {/* address full width */}
-                        <input className="border p-2 rounded-lg sm:col-span-2" type="text" name={'address'} placeholder="Enter Your Address" />
-                        <input className="border p-2 rounded-lg bg-gray-100" type="text" disabled value={role} />
+                        <input className="border p-2 rounded-lg" type="text" name={'address'} placeholder="Enter Your Address" />
+                        <input className="border p-2 rounded-lg bg-gray-100" type="text" hidden name="role" value={role} />
                         <button className="bg-blue-600 text-white p-2 rounded-lg sm:col-span-2" type="submit">SignUp</button>
                     </form>
                 )}
 
                 {role === "Employee" && (
-                    <form action="" className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6">
+                    <form action={SignUp} className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6">
                         <input className="border p-2 rounded-lg" type="text" name={'Id'} placeholder="Enter Your RegId" />
                         <input className="border p-2 rounded-lg" type="text" name={'name'} placeholder="Enter Your Name" />
                         <input className="border p-2 rounded-lg" type="text" name={'dept'} placeholder="Enter Your Department" />
@@ -54,7 +56,8 @@ export default function PageName() {
                         <input className="border p-2 rounded-lg" type="text" name={'email'} placeholder="Enter Your Email" />
                         <input className="border p-2 rounded-lg" type="text" name={'address'} placeholder="Enter Your Address" />
                         <input className="border p-2 rounded-lg" type="text" name={'designation'} placeholder="Enter Your Designation" />
-                        <input className="border p-2 rounded-lg bg-gray-100" type="text" disabled value={role} />
+                        <input className="border p-2 rounded-lg bg-gray-100" type="text" hidden name="role" value={role} />
+                        <input className="border p-2 rounded-lg" type="text" name={'password'} placeholder="Enter Your Password" />
                         <button className="bg-green-600 text-white p-2 rounded-lg sm:col-span-2" type="submit">SignUp</button>
                     </form>
                 )}
