@@ -12,7 +12,7 @@ export async function Login(formdata:FormData) {
     const Account = database.collection("Account");
     const user = await Account.findOne({email:email,password:password});
     if(!user){
-        revalidatePath("/Account/singup")
+        revalidatePath("/Account/signup")
         redirect("/Account/signup")
     }
 
@@ -31,7 +31,7 @@ export async function Login(formdata:FormData) {
         revalidatePath("/Admin")
         redirect("/Admin")
     }else{
-      revalidatePath("/Home")
-      redirect("/Home")
+      revalidatePath("/User")
+      redirect("/User")
     }
 }

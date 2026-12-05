@@ -13,7 +13,7 @@ export default function PageName() {
                 <h1 className="text-center text-2xl font-bold mt-2">Select Role</h1>
 
                 {/* flex: buttons side by side with gap */}
-                <div className="flex gap-4 justify-center mt-4">
+                { role==''&&(<div className="flex gap-4 justify-center mt-4">
                     <button
                         onClick={() => { setRole("Student") }}
                         className="flex-1 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700"
@@ -26,7 +26,7 @@ export default function PageName() {
                     >
                         Employee
                     </button>
-                </div>
+                </div>)}
 
                 {role === "Student" && (
                     // grid: 2 columns on big screen, 1 column on mobile
@@ -42,7 +42,7 @@ export default function PageName() {
                         <input className="border p-2 rounded-lg" type="text" name={'password'} placeholder="Enter Your Password" />
                         {/* address full width */}
                         <input className="border p-2 rounded-lg" type="text" name={'address'} placeholder="Enter Your Address" />
-                        <input className="border p-2 rounded-lg bg-gray-100" type="text" hidden name="role" value={role} />
+                        <input className="border p-2 rounded-lg bg-gray-100" type="text" hidden name="role" readOnly value={role} />
                         <button className="bg-blue-600 text-white p-2 rounded-lg sm:col-span-2" type="submit">SignUp</button>
                     </form>
                 )}
@@ -56,7 +56,7 @@ export default function PageName() {
                         <input className="border p-2 rounded-lg" type="text" name={'email'} placeholder="Enter Your Email" />
                         <input className="border p-2 rounded-lg" type="text" name={'address'} placeholder="Enter Your Address" />
                         <input className="border p-2 rounded-lg" type="text" name={'designation'} placeholder="Enter Your Designation" />
-                        <input className="border p-2 rounded-lg bg-gray-100" type="text" hidden name="role" value={role} />
+                        <input className="border p-2 rounded-lg bg-gray-100" type="text" hidden name="role" readOnly value={role} />
                         <input className="border p-2 rounded-lg" type="text" name={'password'} placeholder="Enter Your Password" />
                         <button className="bg-green-600 text-white p-2 rounded-lg sm:col-span-2" type="submit">SignUp</button>
                     </form>

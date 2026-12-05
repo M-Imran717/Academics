@@ -17,6 +17,7 @@ export async function SignUp(formdata:FormData){
     const password = formdata.get('password') as string;
     const client = await clientPromise;
     const database =  client.db("CampusComplaintManagementSystem");
+    const Account = database.collection("Account");
 
     if(role === "Student"){
 
@@ -37,10 +38,22 @@ export async function SignUp(formdata:FormData){
             email:email,
             address:address
         }
+        const newAccount = {
+            email:email,
+            password:password,
+            role:role
+        }
+        const exist = await Account.findOne({email:email})
+        if(exist){
+            revalidatePath('/Account/login')
+            redirect('/Account/login')
+        }
+        await Account.insertOne(newAccount);
         await student.insertOne(newstudent)
     }else if(role === "Employee"){
 
         const employee =  database.collection<EmployeeType>("Employee");
+
         const designation = formdata.get('designation') as string;
                 const newEmployee:EmployeeType = {
             emp_Id:Id,
@@ -52,16 +65,18 @@ export async function SignUp(formdata:FormData){
             address:address
         }
 
-        await employee.insertOne(newEmployee)
-
-        const Account = database.collection("Account");
         const newAccount = {
             email:email,
             password:password,
             role:role
         }
-
+        const exist = await Account.findOne({email:email})
+        if(exist){
+            revalidatePath('/Account/login')
+            redirect('/Account/login')
+        }
         await Account.insertOne(newAccount);
+        await employee.insertOne(newEmployee)
     }
     revalidatePath('/Account/login')
     redirect('/Account/login')
