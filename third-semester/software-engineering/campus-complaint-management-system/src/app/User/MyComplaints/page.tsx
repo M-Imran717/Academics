@@ -15,7 +15,7 @@ export default function MyComplaints() {
         }
         load();
     }, []);
-
+    console.log(all)
     return (
         <div className="min-h-screen bg-gray-100">
             <UserNavbar />
@@ -23,9 +23,10 @@ export default function MyComplaints() {
             <div className="p-6">
                 <h1 className="text-3xl font-bold text-blue-900">My Complaints</h1>
                 <p className="text-gray-500 mt-1">Total Complains: {all.length}</p>
-
+          
                
                 <div className="mt-6">
+                    
                     <ShowRecentComplains recentComplains={all} />
                 </div>
             </div>

@@ -16,13 +16,14 @@ async function GetMyId() {
   
     let myId;
 
-    if (role === "Student") {
-        const std = await student.findOne({ email: email });
-        myId = std?.std_Id; 
-    } else if (role === "Employee") {
-        const emp = await employee.findOne({ email: email });
-        myId = emp?.emp_Id; 
-    }
+if (role === "Student") {
+    const std = await student.findOne({ email: email });
+    myId = std?.std_Id;
+}
+else if (role === "Employee") {
+    const emp = await employee.findOne({ email: email });
+    myId = emp?.emp_Id;
+}
 
     return myId;
 }
@@ -30,9 +31,11 @@ async function GetMyId() {
 export async function GetAllComplains(){
     const client = await clientPromise;
     const database = client.db("CampusComplaintManagementSystem");
-    const complain = database.collection<ComplaintType>("Complaints");
+    const complain = database.collection<ComplaintType>("Complaint");
     const myId = await GetMyId()
     const allcomplaints = await complain.find({complainerId:myId}).toArray();
+    console.log("Mera ID:", myId);
+     console.log("Mili hui Complaints:", allcomplaints); 
     return allcomplaints 
 } 
 
@@ -45,13 +48,13 @@ export async function TotalComplaints(){
 
 export async function Pending() {
     const allcomplaints = await GetAllComplains();
-    const pendingComplains = allcomplaints.filter((c)=>{c.status === "Pending"})
+    const pendingComplains = allcomplaints.filter((c)=>(c.status === "Pending"))
     return pendingComplains.length
 } 
 
 export async function Solved() {
     const allcomplaints = await GetAllComplains()
-    const solvedComplains = allcomplaints.filter((c)=>{c.status === "Solved"})
+    const solvedComplains = allcomplaints.filter((c)=>(c.status === "Solved"))
     return solvedComplains.length
 }
 
