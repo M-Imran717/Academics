@@ -10,11 +10,10 @@ export default function PageName() {
             <div className="w-full max-w-2xl bg-white rounded-2xl shadow-lg p-6">
 
                 <p className="text-center text-gray-500">fill the form below to create an account</p>
-                
+                {role===""&&(<h1 className="text-center text-2xl font-bold mt-2">Select Role</h1>)}
 
                 {/* flex: buttons side by side with gap */}
                 { role===""&&(<div className="flex gap-4 justify-center mt-4">
-                    <h1 className="text-center text-2xl font-bold mt-2">Select Role</h1>
                     <button
                         onClick={() => { setRole("Student") }}
                         className="flex-1 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700"
