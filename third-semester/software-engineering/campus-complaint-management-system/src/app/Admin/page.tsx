@@ -1,8 +1,8 @@
 // src/app/Admin/page.tsx
 'use client';
 import { useEffect, useState } from "react";
-import AdminNavbar from "@/app/Components/Admin/navbar";
-import { GetTotalEmployee,GetTotalStudent,TotalComplaints, SolvedComplaints, PendingCompliants, RejectedCompliants, GetAllStudentComplaints, GetAllEmpployeeComplaints } from "./Admin";
+import AdminNavbar from "@/app/Components/Admin/Navbar";
+import { GetTotalEmployee,GetTotalStudent, SolvedComplaints, PendingCompliants, RejectedCompliants, GetAllStudentComplaints, GetAllEmpployeeComplaints, GetTotalComplaints } from "./Admin";
 
 export default function AdminHome() {
     const [total, settotal] = useState(0);
@@ -16,7 +16,7 @@ export default function AdminHome() {
 
     useEffect(() => {
         const load = async () => {
-            settotal((await TotalComplaints()).length); 
+            settotal((await GetTotalComplaints()).length); 
             setstdCount((await GetAllStudentComplaints()).length)
             setempCount((await GetAllEmpployeeComplaints()).length)
             setpending((await PendingCompliants()).length);
