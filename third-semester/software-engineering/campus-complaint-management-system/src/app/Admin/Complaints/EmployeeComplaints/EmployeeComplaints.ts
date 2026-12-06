@@ -1,3 +1,4 @@
+'use server';
 //function to get all the employees complaint
 
 import { GetTotalComplaints } from "../../Admin";

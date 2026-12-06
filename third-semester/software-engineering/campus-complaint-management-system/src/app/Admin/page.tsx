@@ -7,7 +7,8 @@ import { SolvedComplaints } from "./Complaints/SolvedComplaints/solved";
 import { GetTotalStudent } from "./Students/student";
 import { GetAllEmpployeeComplaints } from "./Complaints/EmployeeComplaints/EmployeeComplaints";
 import { GetAllStudentComplaints } from "./Complaints/StudentComplaints/students";
-import {   PendingCompliants,    GetTotalComplaints } from "./Admin";
+import { PendingCompliants } from "./Complaints/PendingComplaints/pending";
+import {  GetTotalComplaints } from "./Admin";
 import { RejectedCompliants } from "./Complaints/RejectedComplaints/rejected";
 
 export default function AdminHome() {
@@ -90,11 +91,11 @@ export default function AdminHome() {
                     <p className="text-gray-500 mt-1">Rejected Complaints</p>
                     <p className="text-red-600 text-sm mt-2 font-bold">View Table →</p>
                 </a>
-                <a href="/Admin/Complaints/GetComplaintsByid" className="bg-white p-6 rounded-lg shadow text-center hover:shadow-xl hover:bg-red-50 transition cursor-pointer">
+                {/* <a href="/Admin/Complaints/GetComplaintsByid" className="bg-white p-6 rounded-lg shadow text-center hover:shadow-xl hover:bg-red-50 transition cursor-pointer">
                     <h2 className="text-3xl font-bold text-red-600">Search Complaints</h2>
                     <p className="text-gray-500 mt-1">Get Complaint By Id</p>
                     <p className="text-red-600 text-sm mt-2 font-bold">View →</p>
-                </a>
+                </a> */}
 
             </div>
         </div>

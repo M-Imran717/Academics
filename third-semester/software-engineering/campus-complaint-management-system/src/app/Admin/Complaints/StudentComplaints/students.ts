@@ -1,3 +1,5 @@
+'use server';
+
 import clientPromise from "@/app/lib/db";
 import { GetTotalComplaints } from "../../Admin";
 //function to get the total student in the campus 

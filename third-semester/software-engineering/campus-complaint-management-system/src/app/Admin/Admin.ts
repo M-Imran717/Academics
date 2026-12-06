@@ -14,15 +14,6 @@ export async function GetTotalComplaints() {
 
 
 
-//function to get the pending complaints 
-export async function PendingCompliants() {
-    const allcomplaints = await GetTotalComplaints()
-        const pendingComplaints = allcomplaints.filter((c)=>(c.status === "Pending"))
-    return pendingComplaints
-}
-
-
-
 //function to get the total employees in the campus 
 export async function GetTotalEmployee() {
     const client = await clientPromise;
