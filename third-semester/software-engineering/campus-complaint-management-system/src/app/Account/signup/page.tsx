@@ -31,33 +31,33 @@ export default function PageName() {
                 {role === "Student" && (
                     // grid: 2 columns on big screen, 1 column on mobile
                     <form action={SignUp} className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6">
-                        <input className="border p-2 rounded-lg" type="text" name={'Id'} placeholder="Enter Your RegId" />
-                        <input className="border p-2 rounded-lg" type="text" name={'name'} placeholder="Enter Your Name" />
-                        <input className="border p-2 rounded-lg" type="text" name={'dept'} placeholder="Enter Your Department" />
-                        <input className="border p-2 rounded-lg" type="text" name={'program'} placeholder="Enter Your Program" />
-                        <input className="border p-2 rounded-lg" type="text" name={'semester'} placeholder="Enter Your Semester" />
-                        <input className="border p-2 rounded-lg" type="text" name={'cgpa'} placeholder="Enter Your CGPA" />
-                        <input className="border p-2 rounded-lg" type="text" name={'contact'} placeholder="Enter Your Contact No" />
-                        <input className="border p-2 rounded-lg" type="text" name={'email'} placeholder="Enter Your Email" />
-                        <input className="border p-2 rounded-lg" type="text" name={'password'} placeholder="Enter Your Password" />
+                        <input required className="border p-2 rounded-lg" type="text" name={'Id'} placeholder="Enter Your RegId" />
+                        <input required className="border p-2 rounded-lg" type="text" name={'name'} placeholder="Enter Your Name" />
+                        <input required className="border p-2 rounded-lg" type="text" name={'dept'} placeholder="Enter Your Department" />
+                        <input required className="border p-2 rounded-lg" type="text" name={'program'} placeholder="Enter Your Program" />
+                        <input required className="border p-2 rounded-lg" type="text" name={'semester'} placeholder="Enter Your Semester" />
+                        <input required className="border p-2 rounded-lg" type="text" name={'cgpa'} placeholder="Enter Your CGPA" />
+                        <input required className="border p-2 rounded-lg" type="text" name={'contact'} placeholder="Enter Your Contact No" />
+                        <input required className="border p-2 rounded-lg" type="text" name={'email'} placeholder="Enter Your Email" />
+                        <input required className="border p-2 rounded-lg" type="text" name={'password'} placeholder="Enter Your Password" />
                         {/* address full width */}
-                        <input className="border p-2 rounded-lg" type="text" name={'address'} placeholder="Enter Your Address" />
-                        <input className="border p-2 rounded-lg bg-gray-100" type="text" hidden name="role" readOnly value={role} />
+                        <input required className="border p-2 rounded-lg" type="text" name={'address'} placeholder="Enter Your Address" />
+                        <input required className="border p-2 rounded-lg bg-gray-100" type="text" hidden name="role" readOnly value={role} />
                         <button className="bg-blue-600 text-white p-2 rounded-lg sm:col-span-2" type="submit">SignUp</button>
                     </form>
                 )}
 
                 {role === "Employee" && (
                     <form action={SignUp} className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6">
-                        <input className="border p-2 rounded-lg" type="text" name={'Id'} placeholder="Enter Your RegId" />
-                        <input className="border p-2 rounded-lg" type="text" name={'name'} placeholder="Enter Your Name" />
-                        <input className="border p-2 rounded-lg" type="text" name={'dept'} placeholder="Enter Your Department" />
-                        <input className="border p-2 rounded-lg" type="text" name={'contact'} placeholder="Enter Your Contact No" />
-                        <input className="border p-2 rounded-lg" type="text" name={'email'} placeholder="Enter Your Email" />
-                        <input className="border p-2 rounded-lg" type="text" name={'address'} placeholder="Enter Your Address" />
-                        <input className="border p-2 rounded-lg" type="text" name={'designation'} placeholder="Enter Your Designation" />
-                        <input className="border p-2 rounded-lg bg-gray-100" type="text" hidden name="role" readOnly value={role} />
-                        <input className="border p-2 rounded-lg" type="text" name={'password'} placeholder="Enter Your Password" />
+                        <input required className="border p-2 rounded-lg" type="text" name={'Id'} placeholder="Enter Your RegId" />
+                        <input required className="border p-2 rounded-lg" type="text" name={'name'} placeholder="Enter Your Name" />
+                        <input required className="border p-2 rounded-lg" type="text" name={'dept'} placeholder="Enter Your Department" />
+                        <input required className="border p-2 rounded-lg" type="text" name={'contact'} placeholder="Enter Your Contact No" />
+                        <input required className="border p-2 rounded-lg" type="text" name={'email'} placeholder="Enter Your Email" />
+                        <input required className="border p-2 rounded-lg" type="text" name={'address'} placeholder="Enter Your Address" />
+                        <input required className="border p-2 rounded-lg" type="text" name={'designation'} placeholder="Enter Your Designation" />
+                        <input required className="border p-2 rounded-lg bg-gray-100" type="text" hidden name="role" readOnly value={role} />
+                        <input required className="border p-2 rounded-lg" type="text" name={'password'} placeholder="Enter Your Password" />
                         <button className="bg-green-600 text-white p-2 rounded-lg sm:col-span-2" type="submit">SignUp</button>
                     </form>
                 )}
