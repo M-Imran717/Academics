@@ -45,7 +45,7 @@ export default function Employees() {
                                     <td className="p-3">{emp.designation}</td>
                                     <td className="p-3">{emp.dept}</td>
                                     <td className="p-3">{emp.address}</td>
-                                    <td className="p-3">{emp.contact}</td>
+                                    <td className="p-3">{emp.contact_no}</td>
                                 </tr>
                             ))}
                         </tbody>

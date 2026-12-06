@@ -43,11 +43,12 @@ export default function Employees() {
                                     <td className="p-3 font-bold">{std.std_Id}</td>
                                     <td className="p-3">{std.name}</td>
                                     <td className="p-3">{std.email}</td>
+                                    <td className="p-3">{std.dept}</td>
                                     <td className="p-3">{std.program}</td>
                                     <td className="p-3">{std.semester}</td>
                                     <td className="p-3">{std.cgpa}</td>
                                     <td className="p-3">{std.address}</td>
-                                    <td className="p-3">{std.contact}</td>
+                                    <td className="p-3">{std.contact_no}</td>
                                 </tr>
                             ))}
                         </tbody>
