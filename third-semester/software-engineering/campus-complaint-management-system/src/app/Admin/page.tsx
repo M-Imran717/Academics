@@ -2,7 +2,8 @@
 'use client';
 import { useEffect, useState } from "react";
 import AdminNavbar from "@/app/Components/Admin/Navbar";
-import { GetTotalEmployee,GetTotalStudent, SolvedComplaints, PendingCompliants, RejectedCompliants, GetAllStudentComplaints, GetAllEmpployeeComplaints, GetTotalComplaints } from "./Admin";
+import { GetTotalEmployee } from "./Admin";
+import { GetTotalStudent, SolvedComplaints, PendingCompliants, RejectedCompliants, GetAllStudentComplaints, GetAllEmpployeeComplaints, GetTotalComplaints } from "./Admin";
 
 export default function AdminHome() {
     const [total, settotal] = useState(0);
@@ -83,6 +84,11 @@ export default function AdminHome() {
                     <h2 className="text-3xl font-bold text-red-600">{rejected}</h2>
                     <p className="text-gray-500 mt-1">Rejected Complaints</p>
                     <p className="text-red-600 text-sm mt-2 font-bold">View Table →</p>
+                </a>
+                <a href="/Admin/GetComplaintsByid" className="bg-white p-6 rounded-lg shadow text-center hover:shadow-xl hover:bg-red-50 transition cursor-pointer">
+                    <h2 className="text-3xl font-bold text-red-600">Search Complaints</h2>
+                    <p className="text-gray-500 mt-1">Get Complaint By Id</p>
+                    <p className="text-red-600 text-sm mt-2 font-bold">View →</p>
                 </a>
 
             </div>
