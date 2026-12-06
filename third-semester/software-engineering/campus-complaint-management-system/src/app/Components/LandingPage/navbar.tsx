@@ -16,8 +16,8 @@ export default function Navbar() {
             {/* Middle - Links */}
             <div className="flex gap-6">
                 <a className="hover:bg-green-500/50  transition duration-500" href="/">Home</a>
-                <a className="hover:bg-green-500/50  transition duration-500" href="/About">About</a>
-                <a className="hover:bg-green-500/50  transition duration-500" href="/Contact">Contact</a>
+                <a className="hover:bg-green-500/50  transition duration-500" href="/Acount/signup">About</a>
+                <a className="hover:bg-green-500/50  transition duration-500" href="/Account/signup">Contact</a>
             </div>
 
             {/* Right - Join Us + Dropdown */}
