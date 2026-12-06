@@ -40,19 +40,19 @@ export default function AdminHome() {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-6">
 
-                <a href="/Admin/AllComplaints" className="bg-white p-6 rounded-lg shadow text-center hover:shadow-xl hover:bg-blue-50 transition cursor-pointer">
+                <a href="/Admin/Complaints/AllComplaints" className="bg-white p-6 rounded-lg shadow text-center hover:shadow-xl hover:bg-blue-50 transition cursor-pointer">
                     <h2 className="text-3xl font-bold text-blue-900">{total}</h2>
                     <p className="text-gray-500 mt-1">AllComplaints</p>
                     <p className="text-blue-600 text-sm mt-2 font-bold">View Table →</p>
                 </a>
 
-                <a href="/Admin/EmployeeComplaints" className="bg-white p-6 rounded-lg shadow text-center hover:shadow-xl hover:bg-blue-50 transition cursor-pointer">
+                <a href="/Admin/Complaints/EmployeeComplaints" className="bg-white p-6 rounded-lg shadow text-center hover:shadow-xl hover:bg-blue-50 transition cursor-pointer">
                     <h2 className="text-3xl font-bold text-blue-900">{empCount}</h2>
                     <p className="text-gray-500 mt-1">EmployeeComplaints</p>
                     <p className="text-blue-600 text-sm mt-2 font-bold">View Table →</p>
                 </a>
 
-                <a href="/Admin/StudentComplaints" className="bg-white p-6 rounded-lg shadow text-center hover:shadow-xl hover:bg-blue-50 transition cursor-pointer">
+                <a href="/Admin/Complaints/StudentComplaints" className="bg-white p-6 rounded-lg shadow text-center hover:shadow-xl hover:bg-blue-50 transition cursor-pointer">
                     <h2 className="text-3xl font-bold text-blue-900">{stdCount}</h2>
                     <p className="text-gray-500 mt-1">StudentComplaints</p>
                     <p className="text-blue-600 text-sm mt-2 font-bold">View Table →</p>
@@ -71,26 +71,26 @@ export default function AdminHome() {
                 </a>
 
                 {/* Naya Card 6 - Pending */}
-                <a href="/Admin/PendingComplaints" className="bg-white p-6 rounded-lg shadow text-center hover:shadow-xl hover:bg-yellow-50 transition cursor-pointer">
+                <a href="/Admin/Complaints/PendingComplaints" className="bg-white p-6 rounded-lg shadow text-center hover:shadow-xl hover:bg-yellow-50 transition cursor-pointer">
                     <h2 className="text-3xl font-bold text-yellow-600">{pending}</h2>
                     <p className="text-gray-500 mt-1">Pending Complaints</p>
                     <p className="text-yellow-600 text-sm mt-2 font-bold">View Table →</p>
                 </a>
 
                 {/* Naya Card 7 - Solved */}
-                <a href="/Admin/SolvedComplaints" className="bg-white p-6 rounded-lg shadow text-center hover:shadow-xl hover:bg-green-50 transition cursor-pointer">
+                <a href="/Admin/Complaints/SolvedComplaints" className="bg-white p-6 rounded-lg shadow text-center hover:shadow-xl hover:bg-green-50 transition cursor-pointer">
                     <h2 className="text-3xl font-bold text-green-600">{solved}</h2>
                     <p className="text-gray-500 mt-1">Solved Complaints</p>
                     <p className="text-green-600 text-sm mt-2 font-bold">View Table →</p>
                 </a>
 
                 {/* Naya Card 8 - Rejected */}
-                <a href="/Admin/RejectedComplaints" className="bg-white p-6 rounded-lg shadow text-center hover:shadow-xl hover:bg-red-50 transition cursor-pointer">
+                <a href="/Admin/Complaints/RejectedComplaints" className="bg-white p-6 rounded-lg shadow text-center hover:shadow-xl hover:bg-red-50 transition cursor-pointer">
                     <h2 className="text-3xl font-bold text-red-600">{rejected}</h2>
                     <p className="text-gray-500 mt-1">Rejected Complaints</p>
                     <p className="text-red-600 text-sm mt-2 font-bold">View Table →</p>
                 </a>
-                <a href="/Admin/GetComplaintsByid" className="bg-white p-6 rounded-lg shadow text-center hover:shadow-xl hover:bg-red-50 transition cursor-pointer">
+                <a href="/Admin/Complaints/GetComplaintsByid" className="bg-white p-6 rounded-lg shadow text-center hover:shadow-xl hover:bg-red-50 transition cursor-pointer">
                     <h2 className="text-3xl font-bold text-red-600">Search Complaints</h2>
                     <p className="text-gray-500 mt-1">Get Complaint By Id</p>
                     <p className="text-red-600 text-sm mt-2 font-bold">View →</p>
