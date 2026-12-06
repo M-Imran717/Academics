@@ -26,25 +26,6 @@ export async function PendingCompliants() {
     return pendingComplaints
 }
 
-// function to get the rejected compaint
-export async function RejectedCompliants() {
-    const allcomplaints = await GetTotalComplaints()
-        const rejectedComplaints = allcomplaints.filter((c)=>(c.status === "Rejected"))
-    return rejectedComplaints
-}
-
-//function to get all the student complaint
-export async function GetAllStudentComplaints(){
-const allcomplaints = await GetTotalComplaints();
-const student = []
-for(const complain of allcomplaints){
-  if(complain.complainerType === "Student"){
-    student.push(complain)
-  }
-}
-return student
-}
-
 
 
 //function to get the total employees in the campus 
