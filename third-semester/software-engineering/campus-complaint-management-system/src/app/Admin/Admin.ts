@@ -12,12 +12,7 @@ export async function GetTotalComplaints() {
     return allcomplaints;
 }
 
-//function to get the solved complaints
-export async function SolvedComplaints() {
-    const allcomplaints = await GetTotalComplaints()
-    const solvedComplaints = allcomplaints.filter((c)=>(c.status === "Solved"))
-    return solvedComplaints
-}
+
 
 //function to get the pending complaints 
 export async function PendingCompliants() {
