@@ -3,8 +3,8 @@
 'use client';
 import { useEffect, useState } from "react";
 import AdminNavbar from "@/app/Components/Admin/Navbar";
-import { GetTotalComplaints } from "../Admin";
-import { ChangeStatus } from "../Employees/getemployee";
+import { GetTotalComplaints } from "../../Admin";
+import { ChangeStatus } from "../../Employees/getemployee";
 import { ComplaintType } from "@/app/DataTypes/complainttype";
 
 export default function AllComplaints() {

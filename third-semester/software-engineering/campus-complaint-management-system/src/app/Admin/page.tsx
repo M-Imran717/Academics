@@ -3,7 +3,9 @@
 import { useEffect, useState } from "react";
 import AdminNavbar from "@/app/Components/Admin/Navbar";
 import { GetTotalEmployee } from "./Admin";
-import { GetTotalStudent, SolvedComplaints, PendingCompliants, RejectedCompliants, GetAllStudentComplaints, GetAllEmpployeeComplaints, GetTotalComplaints } from "./Admin";
+import { GetTotalStudent } from "./Students/student";
+import { GetAllEmpployeeComplaints } from "./Complaints/EmployeeComplaints/EmployeeComplaints";
+import {  SolvedComplaints, PendingCompliants, RejectedCompliants, GetAllStudentComplaints,  GetTotalComplaints } from "./Admin";
 
 export default function AdminHome() {
     const [total, settotal] = useState(0);

@@ -33,6 +33,7 @@ export default function Employees() {
                                 <th className="p-3">Designation</th>
                                 <th className="p-3">Department</th>
                                 <th className="p-3">Address</th>
+                                <th className="p-3">Contact</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -44,6 +45,7 @@ export default function Employees() {
                                     <td className="p-3">{emp.designation}</td>
                                     <td className="p-3">{emp.dept}</td>
                                     <td className="p-3">{emp.address}</td>
+                                    <td className="p-3">{emp.contact}</td>
                                 </tr>
                             ))}
                         </tbody>

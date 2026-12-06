@@ -45,27 +45,7 @@ for(const complain of allcomplaints){
 return student
 }
 
-//function to get all the employees complaint
 
-export async function GetAllEmpployeeComplaints() {
-    const allcomplaints = await GetTotalComplaints();
-const employee = []
-for(const complain of allcomplaints){
-  if(complain.complainerType === "Employee"){
-    employee.push(complain)
-  }
-}
-return employee
-}
-
-//function to get the total student in the campus
-export async function GetTotalStudent() {
-    const client = await clientPromise;
-    const database = client.db("CampusComplaintManagementSystem");
-    const studentsCollection = database.collection("Student");
-    const student = await studentsCollection.find({}).toArray();
-    return student;
-}
 
 //function to get the total employees in the campus 
 export async function GetTotalEmployee() {
@@ -95,14 +75,3 @@ export async function GetAdminDetails() {
 
 }
 
-//function to change the status of the complaint
-export async function ChangeStatus(comp_Id: string, newStatus: string) {
-    const client = await clientPromise;
-    const database = client.db("CampusComplaintManagementSystem");
-    const complaints = database.collection<ComplaintType>("Complaint");
-
-    await complaints.updateOne(
-        { comp_Id: comp_Id }, 
-        { $set: { status: newStatus } } 
-    );
-}
