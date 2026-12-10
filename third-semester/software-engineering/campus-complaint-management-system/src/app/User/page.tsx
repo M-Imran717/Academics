@@ -53,7 +53,7 @@ export default function UserHome() {
                     </div>
                 </div>
 
-                {/* Recent Complaints */}
+
                 <div className="bg-white p-6 rounded-lg shadow mt-6">
                     <h2 className="text-xl font-bold">Recent Complaints</h2>
                     <ShowRecentComplains recentComplains={recent} />

@@ -7,7 +7,7 @@ import { SolvedComplaints } from "./solved";
 import { ChangeStatus } from "../../Employees/getemployee";
 import { ComplaintType } from "@/app/DataTypes/complainttype";
 
-export default function AllComplaints() {
+export default function AllSolved() {
     const [all, setall] = useState<ComplaintType[]>([]);
    //here we defined the role function out of the useEffect because once the 
    // status got changed we want to show the updated status

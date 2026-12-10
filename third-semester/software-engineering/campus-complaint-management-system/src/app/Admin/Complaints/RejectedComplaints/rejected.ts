@@ -1,3 +1,4 @@
+'use server';
 // function to get the rejected compaint
 import { GetTotalComplaints } from "../../Admin"
 export async function RejectedCompliants() {

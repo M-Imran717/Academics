@@ -1,3 +1,5 @@
+'use server';
+
 import { GetTotalComplaints } from "../../Admin"
 //function to get the solved complaints
 export async function SolvedComplaints() {

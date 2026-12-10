@@ -31,11 +31,9 @@ else if (role === "Employee") {
 export async function GetAllComplains(){
     const client = await clientPromise;
     const database = client.db("CampusComplaintManagementSystem");
-    const complain = database.collection<ComplaintType>("Complaint");
+    const complaint = database.collection<ComplaintType>("Complaint");
     const myId = await GetMyId()
-    const allcomplaints = await complain.find({complainerId:myId}).toArray();
-    console.log("Mera ID:", myId);
-     console.log("Mili hui Complaints:", allcomplaints); 
+    const allcomplaints = await complaint.find({complainerId:myId}).toArray();
     return allcomplaints 
 } 
 
