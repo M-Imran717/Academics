@@ -3,6 +3,7 @@ export default function InputField({
   label,
   value,
   onChange,
+  name,
   type = "text",
   placeholder = "",
 }: InputFieldProps) {
@@ -12,6 +13,8 @@ export default function InputField({
       <input
         type={type}
         value={value}
+        required
+        name = {name}
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
         className="w-full border rounded-lg px-3 py-2 outline-none focus:border-blue-600"
