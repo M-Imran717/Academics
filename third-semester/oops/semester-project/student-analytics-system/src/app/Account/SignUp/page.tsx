@@ -1,110 +1,109 @@
 // app/Account/SignUp/page.tsx
 "use client"
 
-import { useState } from "react"
-import PrimaryButton from "@/components/PrimaryButton"
-import InputField from "@/components/InputField"
-import Dropdown from "@/components/Dropdown"
-import PageHeader from "@/components/PageHeader"
-import { signup } from "@/lib/api"
+import { useState, useEffect } from "react"
+import PrimaryButton from "@/Components/PrimaryButton"
+import InputField from "@/Components/InputField"
+import Dropdown from "@/Components/DropDown"
+import PageHeader from "@/Components/PageHeader"
+import { signup, getDepartments } from "@/lib/api"
 
 export default function SignupPage() {
-  // Role — Shuru me khaali hai — User ne abhi select nahi kiya
   const [role, setRole] = useState("")
-  const [showDropdown, setShowDropdown] = useState(true)
-
+  const [showRoleDropdown, setShowRoleDropdown] = useState(true)
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
+  const [contact, setContact] = useState("")
+  const [department, setDepartment] = useState("")
   const [password, setPassword] = useState("")
   const [error, setError] = useState("")
+  const [departmentOptions, setDepartmentOptions] = useState<string[]>([])
 
-  // Jab user dropdown se role select karega
+  useEffect(() => {
+    async function loadDepartments() {
+      const result = await getDepartments()
+      const names = result.map((d: any) => d.name)
+      setDepartmentOptions(names)
+    }
+    loadDepartments()
+  }, [])
+
   function handleRoleSelect(newRole: string) {
     setRole(newRole)
-    setShowDropdown(false) // Dropdown hata do
+    setShowRoleDropdown(false)
   }
 
-  // Change button — Dropdown wapas lao
   function handleChangeRole() {
-    setShowDropdown(true)
+    setShowRoleDropdown(true)
   }
 
-  async function handleSignup(e: React.FormEvent) {
-    e.preventDefault()
-    const result = await signup(name, email, password, role)
+  async function handleSignup(formData: FormData) {
+    const nameValue = formData.get("name") as string
+    const emailValue = formData.get("email") as string
+    const contactValue = formData.get("contact") as string
+    const departmentValue = formData.get("department") as string
+    const passwordValue = formData.get("password") as string
+    const result = await signup({
+      name: nameValue,
+      email: emailValue,
+      contact: contactValue,
+      department: departmentValue,
+      password: passwordValue,
+      role: role,
+    })
     if (result.success) {
-      window.location.href = "/Account/Login"
+      window.location.href = "/"
     } else {
       setError(result.message || "Signup failed. Try again.")
     }
   }
 
   return (
-    <div className="w-full min-h-screen bg-gray-50 flex flex-col items-center p-4">
+    <div className="w-full min-h-screen bg-indigo-100 flex flex-col items-center justify-center p-4">
       <form
-        onSubmit={handleSignup}
-        className="w-full max-w-md bg-white rounded-lg shadow p-4 sm:p-6 flex flex-col gap-4"
+        action={handleSignup}
+        className="w-full max-w-md bg-white rounded-2xl shadow-2xl shadow-indigo-300 border-t-4 border-indigo-600 p-4 sm:p-6 flex flex-col gap-4"
       >
-        <PageHeader title="Create Account" backUrl="/Account" />
+        <PageHeader title="Create Account" backUrl="/" />
 
-        {/* Step 1 — Role Select — Dropdown tabhi dikhega jab showDropdown true hai */}
-        {showDropdown ? (
+        {showRoleDropdown ? (
           <Dropdown
             label="Select Role"
+            name="role"
             value={role}
             options={["FACULTY", "HOD"]}
             onChange={handleRoleSelect}
           />
         ) : (
-          // Step 2 — Role select ho gaya — Dropdown hat gaya — Badge dikhega
-          <div className="w-full flex items-center justify-between bg-blue-50 rounded-lg px-3 py-2">
+          <div className="w-full flex items-center justify-between bg-indigo-50 border border-indigo-200 rounded-lg px-3 py-2">
             <p className="text-sm">
-              Role: <span className="font-bold">{role}</span>
+              Role: <span className="font-bold text-indigo-700">{role}</span>
             </p>
-            <button
-              type="button"
-              onClick={handleChangeRole}
-              className="text-sm text-blue-600"
-            >
+            <button type="button" onClick={handleChangeRole} className="text-sm text-indigo-600 font-medium">
               Change
             </button>
           </div>
         )}
 
-        {/* Step 3 — Baaki form tabhi dikhega jab role select ho gaya */}
-        {!showDropdown && (
+        {!showRoleDropdown && (
           <>
-            <InputField
-              label="Full Name"
-              value={name}
-              onChange={setName}
-              type="text"
-              placeholder="Enter your full name"
-            />
-            <InputField
-              label="Email"
-              value={email}
-              onChange={setEmail}
-              type="text"
-              placeholder="Enter your email"
-            />
-            <InputField
-              label="Password"
-              value={password}
-              onChange={setPassword}
-              type="text"
-              placeholder="Enter password"
-            />
+            <InputField label="Full Name" name="name" value={name} onChange={setName} type="text" placeholder="Enter your full name" />
+            <InputField label="Email" name="email" value={email} onChange={setEmail} type="text" placeholder="Enter your email" />
+            <InputField label="Contact" name="contact" value={contact} onChange={setContact} type="text" placeholder="Enter contact number" />
+            <Dropdown label="Department" name="department" value={department} options={departmentOptions} onChange={setDepartment} />
+            <InputField label="Password" name="password" value={password} onChange={setPassword} type="text" placeholder="Enter password" />
 
-            {error && <p className="text-sm text-red-600">{error}</p>}
+            {error && <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">{error}</p>}
 
-            <PrimaryButton text="Create Account" type="submit" onClick={() => {}} />
+            {/* Button — Tumhara wala hi hai — Isko wrapper me rakha hai taake center me aaye — Button ka code nahi badla */}
+            <div className="w-full flex justify-center">
+              <PrimaryButton text="Create Account" type="submit" onClick={() => {}} />
+            </div>
           </>
         )}
 
-        {/* Agar role select nahi hua, to hint dikhao */}
-        {showDropdown && (
-          <p className="text-xs text-gray-400 text-center">
+        {showRoleDropdown && (
+          <p className="text-xs text-slate-500 text-center">
             Please select your role first — Teacher or HOD.
           </p>
         )}

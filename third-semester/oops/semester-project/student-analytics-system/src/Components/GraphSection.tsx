@@ -24,4 +24,4 @@ export default function GraphSection({ options, selected, onSelect, imageUrl }: 
       <div className="w-full min-h-[300px] sm:min-h-[400px] lg:min-h-[500px] flex items-center justify-center bg-gray-50 rounded-lg overflow-hidden">
         <img src={imageUrl} alt={selected} className="w-full h-auto max-h-[500px] object-contain" />
       </div>
-    </div>
+    </div>)}
