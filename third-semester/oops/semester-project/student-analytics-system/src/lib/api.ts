@@ -18,6 +18,7 @@ export async function signup(data: {
       "Content-Type": "application/json",
     },
     body: JSON.stringify(data),
+    credentials:"include"
   })
 
   // Backend ka jawab — { success: true } ya { success: false, message: "Email already exists" }
@@ -38,6 +39,7 @@ export async function login(data: { email: string; password: string }) {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
+    credentials:"include"
   })
   const result = await res.json()
   return result
@@ -47,6 +49,7 @@ export async function login(data: { email: string; password: string }) {
 export async function logout() {
   const res = await fetch(`${BASE_URL}/logout`, {
     method: "POST",
+    credentials:"include"
   })
   const result = await res.json()
   return result
@@ -237,6 +240,41 @@ export async function updateTeacherStatus(teacher_id: number, status: string) {
     credentials: "include",
     body: JSON.stringify({ teacher_id, status }),
   })
+  const result = await res.json()
+  return result
+}
+
+
+
+// HOD - Get all teachers - For Teacher Dropdown
+export async function getAllTeachers() {
+  const res = await fetch(`${BASE_URL}/getAllTeachers/`, { credentials: "include" })
+  const result = await res.json()
+  return result
+}
+
+// HOD - Get all courses - For Course Dropdown
+export async function getAllCourses() {
+  const res = await fetch(`${BASE_URL}/getAllCourses/`, { credentials: "include" })
+  const result = await res.json()
+  return result
+}
+
+// HOD - Assign course - TEACHES table me entry
+export async function assignCourse(teacher_id: number, course_id: number, academic_year: string) {
+  const res = await fetch(`${BASE_URL}/assignCourse/`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include",
+    body: JSON.stringify({ teacher_id, course_id, academic_year }),
+  })
+  const result = await res.json()
+  return result
+}
+
+// HOD - Get assigned courses - Neeche list ke liye
+export async function getAssignedCourses() {
+  const res = await fetch(`${BASE_URL}/getAssignedCourses/`, { credentials: "include" })
   const result = await res.json()
   return result
 }

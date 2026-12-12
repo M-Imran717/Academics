@@ -1,5 +1,5 @@
 // app/HOD/Home/page.tsx
-// HOD Home Page - Department Overall Progress + Select Semester + Pending Approvals Banner
+// HOD Home Page - Department Overall Progress + Select Semester + Pending + Assign
 // Navbar and StatCard are already made - We reuse them
 
 "use client"
@@ -40,7 +40,7 @@ export default function HODHomePage() {
   // Semester list - For 8 semester cards
   const [semesterData, setSemesterData] = useState<SemesterCard[]>([])
 
-  // Pending count - For yellow banner - NEW
+  // Pending count - For yellow banner
   const [pendingCount, setPendingCount] = useState<number>(0)
 
   // Step 1 - HOD details - Only once - Cookie se HOD ID aayegi
@@ -72,7 +72,7 @@ export default function HODHomePage() {
     loadSemesterData()
   }, [])
 
-  // Step 4 - Pending count - Only once - NEW
+  // Step 4 - Pending count - Only once
   // Example: 3 teachers PENDING me hain
   useEffect(() => {
     const loadPendingCount = async () => {
@@ -87,9 +87,14 @@ export default function HODHomePage() {
     window.location.href = `/HOD/Semester/${semester}`
   }
 
-  // When HOD clicks yellow banner, go to Pending Approvals page - NEW
+  // When HOD clicks yellow banner, go to Pending Approvals page
   function handleOpenPending() {
     window.location.href = "/HOD/PendingApprovals"
+  }
+
+  // When HOD clicks blue button, go to Assign Course page - NEW
+  function handleOpenAssign() {
+    window.location.href = "/HOD/AssignCourse"
   }
 
   return (
@@ -110,7 +115,7 @@ export default function HODHomePage() {
           </h1>
         )}
 
-        {/* Pending Approvals Banner - NEW - Only show when pending > 0 */}
+        {/* Pending Approvals Banner - Only show when pending > 0 */}
         {pendingCount > 0 && (
           <div
             onClick={handleOpenPending}
@@ -124,6 +129,19 @@ export default function HODHomePage() {
             </span>
           </div>
         )}
+
+        {/* Assign Course Button - NEW - Hamesha dikhega */}
+        <div
+          onClick={handleOpenAssign}
+          className="bg-blue-50 border border-blue-200 rounded-2xl p-4 flex items-center justify-between gap-4 cursor-pointer hover:bg-blue-100 transition-all"
+        >
+          <p className="font-semibold text-blue-800">
+            📚 Assign Course to Teacher
+          </p>
+          <span className="bg-blue-600 text-white text-sm font-bold px-4 py-2 rounded-full shrink-0">
+            Assign →
+          </span>
+        </div>
 
         {/* Top 4 StatCards - Already made component */}
         {deptStats && (
