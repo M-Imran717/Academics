@@ -1,6 +1,3 @@
-// app/Teacher/Course/[course_id]/page.tsx
-// Course Detail Page - Navbar same, course info page ke andar
-
 "use client"
 
 import { useState, useEffect } from "react"
@@ -80,7 +77,7 @@ export default function CourseDetailPage() {
       description: "Upload marks from CSV / Excel for any assessment in this course.",
       icon: "📤",
       buttonText: "Upload Marks",
-      path: "UploadMarks",
+      path: "UploadAssessmentMarks",
       isDanger: false,
     },
     {
@@ -88,7 +85,7 @@ export default function CourseDetailPage() {
       description: "See class average, pass %, topper, weakest assessment and progress graph.",
       icon: "📊",
       buttonText: "View Overall Progress",
-      path: "OverallProgress",
+      path: "AnalyzeOverallProgress",
       isDanger: false,
     },
     {

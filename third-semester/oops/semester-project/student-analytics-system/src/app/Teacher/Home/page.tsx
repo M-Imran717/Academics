@@ -1,35 +1,16 @@
-// app/Teacher/Home/page.tsx
-// Teacher Home Page - Shows teacher name, department and courses
-
 "use client"
 
 import { useState, useEffect } from "react"
 import TeacherNavbar from "@/Components/TeacherNavBar"
 import Dropdown from "@/Components/DropDown"
 import CourseCard from "@/Components/CourseCard"
+import { TeacherDetailsProps } from "@/DataTypes/TeacherDetailsProps"
 import { getTeacherDetails, getTeacherAcademicYears, getTeacherCourses } from "@/lib/api"
-
-// Type for teacher details - Comes from TEACHER table
-type TeacherDetails = {
-  name: string
-  department: string
-}
-
-// Type for one course card - Comes from TEACHES + COURSE table
-type TeacherCourse = {
-  course_id: number
-  course_code: string
-  title: string
-  dept_name: string
-  semester: number
-  academic_year: string
-  total_students: number
-  avg_marks: number // New - For CourseCard progress bar
-}
+import { TeacherCourse } from "@/DataTypes/TeacherCourseCard"
 
 export default function Home() {
   // Teacher details - For Navbar - Object, not array
-  const [teacherDetails, setTeacherDetails] = useState<TeacherDetails | null>(null)
+  const [teacherDetails, setTeacherDetails] = useState<TeacherDetailsProps | null>(null)
 
   // List of academic years - For Dropdown options - Array
   const [academicYearsList, setAcademicYearsList] = useState<string[]>([])
@@ -146,3 +127,5 @@ export default function Home() {
     </div>
   )
 }
+
+

@@ -1,7 +1,7 @@
 export type TeacherDetailsProps={
-    name?:string
+    name:string
     teacher_id?:string
-    department?:string
+    department:string
     email?:string
     contact?:string
 }
