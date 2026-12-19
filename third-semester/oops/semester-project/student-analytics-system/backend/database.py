@@ -6,8 +6,8 @@ class DatabaseManager:
         try:
             self.__host = "localhost"
             self.__user = "root"
-            self.__password = "your_password"
-            self.__database = "student_analytics"
+            self.__password = "084987"
+            self.__database = "SmartStudentAnalyticsSystem"
         except Exception as e:
             print("Problem in DatabaseManager:", e)
 

@@ -32,7 +32,7 @@ type Assessment = {
 }
 
 type Student = {
-  reg_id: string
+  regId: string
   name: string
 }
 
@@ -99,7 +99,7 @@ export default function UploadMarksPage() {
       setStudents(studentList)
       // Make empty marks list - Every student starts with ""
       const initialMarks = studentList.map((s: Student) => ({
-        reg_id: s.reg_id,
+        reg_id: s.regId,
         obtained_marks: "",
       }))
       setMarks(initialMarks)
@@ -193,20 +193,20 @@ export default function UploadMarksPage() {
 
           {/* One row per student */}
           {students.map((student) => {
-            const mark = marks.find((m) => m.reg_id === student.reg_id)
+            const mark = marks.find((m) => m.reg_id === student.regId)
             return (
-              <div key={student.reg_id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div key={student.regId} className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
                 <div>
                   <p className="font-medium text-slate-900">{student.name}</p>
-                  <p className="text-xs text-slate-500">{student.reg_id}</p>
+                  <p className="text-xs text-slate-500">{student.regId}</p>
                 </div>
                 <div className="w-full sm:w-40">
                   <InputField
                     label={`Marks / ${selectedAssessment?.total_marks || ""}`}
-                    name={`marks-${student.reg_id}`}
+                    name={`marks-${student.regId}`}
                     type="number"
                     value={mark?.obtained_marks || ""}
-                    onChange={(value) => handleMarkChange(student.reg_id, value)}
+                    onChange={(value) => handleMarkChange(student.regId, value)}
                     placeholder="0"
                   />
                 </div>

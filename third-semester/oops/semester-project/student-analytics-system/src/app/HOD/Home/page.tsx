@@ -89,7 +89,7 @@ export default function HODHomePage() {
 
   // When HOD clicks yellow banner, go to Pending Approvals page
   function handleOpenPending() {
-    window.location.href = "/HOD/PendingApprovals"
+    window.location.href = "/HOD/PendingApproval"
   }
 
   // When HOD clicks blue button, go to Assign Course page - NEW

@@ -24,7 +24,7 @@ class TeacherManager(BaseManager):
 
     def get_teacher_details(self, teacher_id):
         try:
-            query = "SELECT TEACHER.name, DEPARTMENT.name AS department FROM TEACHER JOIN DEPARTMENT ON TEACHER.dept_id = DEPARTMENT.dept_id WHERE TEACHER.teacher_id = %s"
+            query = "SELECT TEACHER.name AS teacherName, DEPARTMENT.name AS departmentName FROM TEACHER JOIN DEPARTMENT ON TEACHER.dept_id = DEPARTMENT.dept_id WHERE TEACHER.teacher_id = %s"
             rows = self.get_data(query, (teacher_id,))
             if len(rows) == 0:
                 return None

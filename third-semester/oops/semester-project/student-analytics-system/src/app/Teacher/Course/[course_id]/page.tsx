@@ -22,7 +22,7 @@ type CourseDetails = {
 type ActionCard = {
   title: string
   description: string
-  icon: string
+      icon: "📝",
   buttonText: string
   path: string
   isDanger: boolean
@@ -67,42 +67,42 @@ export default function CourseDetailPage() {
     {
       title: "Add Assessment",
       description: "Add quizzes, assignments, labs, mid and final assessments for this course.",
-      icon: "📝",
-      buttonText: "Add New Assessment",
+      icon: "📤",
+      buttonText: "Add Assessment",
       path: "AddAssessment",
       isDanger: false,
     },
     {
-      title: "Upload Assessment Marks",
-      description: "Upload marks from CSV / Excel for any assessment in this course.",
-      icon: "📤",
+      title: "Upload Marks",
+      description: "Upload marks of enrolled students for any assessment of this course.",
+      icon: "📊",
       buttonText: "Upload Marks",
       path: "UploadAssessmentMarks",
       isDanger: false,
     },
     {
       title: "Analyze Overall Progress",
-      description: "See class average, pass %, topper, weakest assessment and progress graph.",
-      icon: "📊",
-      buttonText: "View Overall Progress",
+      description: "See class average, pass and fail students, topper and assessment wise graph.",
+      icon: "⚠️",
+      buttonText: "View Progress",
       path: "AnalyzeOverallProgress",
       isDanger: false,
     },
     {
-      title: "Analyze Single Student Progress",
-      description: "Search by RegId or name and see one student's full progress and graph.",
-      icon: "👤",
-      buttonText: "Search Student",
-      path: "SingleStudent",
-      isDanger: false,
-    },
-    {
       title: "At-Risk Students",
-      description: `${courseDetails?.at_risk_count || 0} students below 40% — Requires Attention.`,
-      icon: "⚠️",
+      description: "Students whose average is below 40 percent in this course.",
+      icon: "👤",
       buttonText: "View At-Risk Students",
       path: "AtRisk",
       isDanger: true,
+    },
+    {
+      title: "Single Student Progress",
+      description: "Select one student and see his marks, average and graph in this course.",
+      icon: "👤",
+      buttonText: "View Student",
+      path: "StudentProgress",
+      isDanger: false,
     },
   ]
 

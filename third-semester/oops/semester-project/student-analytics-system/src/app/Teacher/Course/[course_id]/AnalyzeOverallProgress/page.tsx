@@ -42,7 +42,8 @@ type OverallProgressData = {
   topper_name: string
   topper_marks: number
   assessments: AssessmentProgress[]
-  graph_image_url: string // Backend se matplotlib graph ki image aayegi
+  graph_image_url: string
+  pass_fail_graph_url: string
 }
 
 export default function OverallProgressPage() {
@@ -133,7 +134,7 @@ export default function OverallProgressPage() {
               options={["Average Trend", "Pass / Fail"]}
               selected={selectedGraph}
               onSelect={setSelectedGraph}
-              imageUrl={progress.graph_image_url}
+              imageUrl={selectedGraph === "Pass / Fail" ? progress.pass_fail_graph_url : progress.graph_image_url}
             />
 
             {/* Table - One row per assessment */}

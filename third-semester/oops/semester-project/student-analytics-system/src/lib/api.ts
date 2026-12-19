@@ -278,3 +278,11 @@ export async function getAssignedCourses() {
   const result = await res.json()
   return result
 }
+
+export async function getStudentProgress(course_id: string, reg_id: string) {
+  const res = await fetch(`${BASE_URL}/getStudentProgress/${course_id}/${reg_id}`, {
+    credentials: "include",
+  })
+  const result = await res.json()
+  return result
+}
